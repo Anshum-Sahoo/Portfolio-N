@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import clsx from "clsx";
+import { CursorFollower } from "@/components/cursor-follower";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
 
-const outfit = Outfit({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  weight: ["700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -36,15 +39,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className="dark" suppressHydrationWarning>
       <body
         suppressHydrationWarning
         className={clsx(
           inter.variable,
-          outfit.variable,
-          "min-h-screen bg-brand-navy text-brand-light-gray antialiased selection:bg-brand-white/20"
+          manrope.variable,
+          "min-h-screen bg-[#111110] text-[#f1eee8] antialiased selection:bg-[#d8ff63]/20 selection:text-[#f1eee8]"
         )}
       >
+        <CursorFollower />
         <main className="relative flex flex-col min-h-screen">
           {children}
         </main>

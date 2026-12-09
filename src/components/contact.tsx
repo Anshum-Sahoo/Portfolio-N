@@ -39,7 +39,7 @@ const socialLinkVariants = {
 
 const socials = [
   { label: "Github / Code", href: personalInfo.github },
-  { label: "LinkedIn / Network", href: personalInfo.linkedin },
+  { label: "LinkedIn / Profile", href: personalInfo.linkedin },
   { label: "Email / anshumsahoo07@gmail.com", href: `mailto:${personalInfo.email}` },
 ];
 
@@ -76,11 +76,9 @@ export function Contact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
             >
-              <a href={`mailto:${personalInfo.email}`} className="block sm:inline-block w-full sm:w-auto">
-                <MagneticButton className="w-full sm:w-auto min-h-[48px]">
-                  Start a Conversation
-                </MagneticButton>
-              </a>
+              <MagneticButton href={`mailto:${personalInfo.email}`} className="w-full sm:w-auto min-h-[48px]">
+                Start a Conversation
+              </MagneticButton>
             </motion.div>
           </motion.div>
 
@@ -118,10 +116,10 @@ export function Contact() {
                     viewport={{ once: true }}
                     whileHover={{
                       x: -6,
-                      color: "rgba(255,255,255,1)",
+                      color: "#d8ff63",
                       transition: { duration: 0.2 },
                     }}
-                    className="block font-sans text-brand-light-gray hover:text-brand-white text-sm sm:text-base md:text-lg lg:text-xl transition-colors py-1.5 min-h-[44px] flex items-center md:justify-end break-all sm:break-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white/40"
+                    className="block font-sans text-[#f1eee8] hover:text-[#d8ff63] focus-visible:text-[#d8ff63] text-sm sm:text-base md:text-lg lg:text-xl transition-colors duration-200 py-1.5 min-h-[44px] flex items-center md:justify-end break-all sm:break-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8ff63]/60"
                   >
                     {social.label}
                   </motion.a>
@@ -131,15 +129,21 @@ export function Contact() {
           </motion.div>
         </div>
 
-        {/* Footer bottom */}
+        {/* Oversized Closing Wordmark & Footer bottom */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 sm:mt-24 pt-6 sm:pt-8 border-t border-brand-white/5 flex justify-center items-center text-center px-4"
+          className="mt-16 sm:mt-24 pt-8 sm:pt-12 border-t border-[#f1eee8]/10 flex flex-col items-center text-center gap-6"
         >
-          <p className="font-sans text-brand-gray/50 text-[11px] sm:text-xs">
+          <a
+            href="#"
+            className="font-display text-[clamp(2.5rem,9vw,7.5rem)] font-extrabold tracking-[-0.03em] leading-[0.9] text-[#f1eee8] hover:text-[#d8ff63] focus-visible:text-[#d8ff63] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8ff63]/60"
+          >
+            {personalInfo.name}
+          </a>
+          <p className="font-sans text-[#aaa7a1]/70 text-xs">
             © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
           </p>
         </motion.div>

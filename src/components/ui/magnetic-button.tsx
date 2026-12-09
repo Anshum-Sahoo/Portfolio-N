@@ -1,27 +1,31 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, HTMLMotionProps } from "framer-motion";
+import { motion } from "framer-motion";
 import clsx from "clsx";
 
-interface MagneticButtonProps extends HTMLMotionProps<"button"> {
+interface MagneticButtonProps {
   children: React.ReactNode;
   variant?: "primary" | "secondary" | "outline";
+  className?: string;
+  href?: string;
+  onClick?: () => void;
 }
 
 export function MagneticButton({
   children,
   className,
   variant = "primary",
-  ...props
+  href,
+  onClick,
 }: MagneticButtonProps) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
-  const handleMouse = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouse = (e: React.MouseEvent<HTMLElement>) => {
     const { clientX, clientY } = e;
     const { height, width, left, top } =
-      buttonRef.current!.getBoundingClientRect();
+      ref.current!.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);
     setPosition({ x: middleX * 0.2, y: middleY * 0.2 });
@@ -45,23 +49,23 @@ export function MagneticButton({
       "bg-transparent text-brand-light-gray border-b border-brand-light-gray/50 hover:border-brand-light-gray px-0 py-1",
   };
 
-  return (
-    <motion.button
-      ref={buttonRef}
-      onMouseMove={handleMouse}
-      onMouseLeave={reset}
-      animate={{ x, y }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.97 }}
-      transition={{
-        type: "spring",
-        stiffness: 150,
-        damping: 15,
-        mass: 0.1,
-      }}
-      className={clsx(baseStyles, variants[variant], className)}
-      {...props}
-    >
+  const motionProps = {
+    onMouseMove: handleMouse,
+    onMouseLeave: reset,
+    animate: { x, y },
+    whileHover: { scale: 1.05 },
+    whileTap: { scale: 0.97 },
+    transition: {
+      type: "spring" as const,
+      stiffness: 150,
+      damping: 15,
+      mass: 0.1,
+    },
+    className: clsx(baseStyles, variants[variant], className),
+  };
+
+  const inner = (
+    <>
       {/* Animated shine effect */}
       <motion.span
         className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full"
@@ -77,6 +81,28 @@ export function MagneticButton({
       <span className="relative z-10 font-sans tracking-wide uppercase">
         {children}
       </span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        ref={ref as React.RefObject<HTMLAnchorElement>}
+        href={href}
+        {...motionProps}
+      >
+        {inner}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.button
+      ref={ref as React.RefObject<HTMLButtonElement>}
+      onClick={onClick}
+      {...motionProps}
+    >
+      {inner}
     </motion.button>
   );
 }

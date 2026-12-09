@@ -1,17 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { personalInfo } from "@/data/portfolio";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
@@ -50,29 +50,36 @@ export function Navbar() {
   }, [isOpen]);
 
   const handleLinkClick = () => {
+    document.body.style.overflow = "";
     setIsOpen(false);
+  };
+
+  const handleSectionLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    event.preventDefault();
+    handleLinkClick();
+    window.history.pushState(null, "", href);
+    window.setTimeout(() => {
+      document.querySelector(href.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    }, 250);
   };
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled || isOpen
-          ? "bg-brand-navy/95 backdrop-blur-md border-b border-brand-white/10 shadow-lg shadow-black/20"
-          : "bg-brand-navy/60 backdrop-blur-sm border-b border-brand-white/5"
+      className={`sticky top-0 z-50 transition-colors duration-200 bg-[#111110] ${
+        scrolled || isOpen ? "border-b border-[#f1eee8]/10" : "border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 lg:px-24">
+      <div className="max-w-7xl mx-auto px-[var(--page-gutter)]">
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Brand Logo / Name */}
           <Link
             href="/"
-            className="group flex items-center gap-2 font-display text-sm sm:text-base font-medium tracking-widest uppercase text-brand-white hover:text-brand-light-gray transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white/40"
+            className="group flex items-center gap-2 font-display text-sm sm:text-base font-bold tracking-tight text-[#f1eee8] hover:text-[#d8ff63] focus-visible:text-[#d8ff63] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8ff63]/60"
           >
             <span>{personalInfo.name}</span>
-            <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-brand-gray/40 group-hover:bg-brand-white transition-colors" />
-            <span className="hidden sm:inline-block font-mono text-[10px] tracking-wider text-brand-gray/60 group-hover:text-brand-gray transition-colors">
-              Data Analyst
-            </span>
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -84,7 +91,7 @@ export function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="font-sans text-xs uppercase tracking-[0.16em] text-brand-light-gray/70 hover:text-brand-white transition-colors py-1 border-b border-transparent hover:border-brand-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white/40"
+                className="font-sans text-xs sm:text-sm font-medium text-[#f1eee8]/80 hover:text-[#d8ff63] focus-visible:text-[#d8ff63] transition-colors duration-200 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8ff63]/60"
               >
                 {link.label}
               </a>
@@ -94,11 +101,22 @@ export function Navbar() {
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider px-3 py-1.5 border border-brand-white/10 hover:border-brand-white/40 text-brand-light-gray hover:text-brand-white transition-all hover:bg-brand-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white/40"
+              className="inline-flex items-center gap-1 font-sans text-xs sm:text-sm font-medium px-3 py-1.5 border border-[#f1eee8]/15 hover:border-[#d8ff63] text-[#f1eee8] hover:text-[#d8ff63] focus-visible:text-[#d8ff63] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8ff63]/60"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
+            {personalInfo.linkedin && (
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-sans text-xs sm:text-sm font-medium px-3 py-1.5 border border-[#f1eee8]/15 hover:border-[#d8ff63] text-[#f1eee8] hover:text-[#d8ff63] focus-visible:text-[#d8ff63] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8ff63]/60"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
           </nav>
 
           {/* Mobile Menu Toggle Button */}
@@ -136,7 +154,7 @@ export function Navbar() {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={handleLinkClick}
+                  onClick={(event) => handleSectionLinkClick(event, link.href)}
                   className="flex items-center justify-between min-h-[48px] px-3 py-3 font-sans text-base tracking-wide text-brand-light-gray hover:text-brand-white hover:bg-brand-white/5 rounded-none transition-colors border-l-2 border-transparent hover:border-brand-white active:bg-brand-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white/40"
                 >
                   <span>{link.label}</span>
@@ -155,6 +173,19 @@ export function Navbar() {
                   <span>GitHub Profile</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
+
+                {personalInfo.linkedin && (
+                  <a
+                    href={personalInfo.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleLinkClick}
+                    className="flex items-center justify-between min-h-[48px] px-3 py-3 border border-brand-white/10 hover:border-brand-white/30 text-brand-white font-mono text-xs uppercase tracking-wider transition-colors hover:bg-brand-white/5"
+                  >
+                    <span>LinkedIn Profile</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
 
                 <a
                   href={`mailto:${personalInfo.email}`}

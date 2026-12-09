@@ -47,9 +47,6 @@ export function Hero() {
 
   // Parallax transforms — foreground moves faster than background
   const heroY = useTransform(smoothProgress, [0, 1], [0, 150]);
-  const bgOrbY1 = useTransform(smoothProgress, [0, 1], [0, -80]);
-  const bgOrbY2 = useTransform(smoothProgress, [0, 1], [0, -120]);
-  const bgOrbScale = useTransform(smoothProgress, [0, 1], [1, 0.85]);
   const heroOpacity = useTransform(smoothProgress, [0, 0.6], [1, 0]);
   const scrollIndicatorOpacity = useTransform(smoothProgress, [0, 0.15], [1, 0]);
 
@@ -59,25 +56,8 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[calc(100dvh-4rem)] flex items-center pt-12 sm:pt-16 md:pt-24 pb-12 px-5 sm:px-6 md:px-12 lg:px-24 overflow-hidden"
+      className="relative min-h-[calc(100dvh-4rem)] flex items-center pt-12 sm:pt-16 md:pt-24 pb-12 px-[var(--page-gutter)] overflow-hidden"
     >
-      {/* Parallax Background Orbs */}
-      <motion.div
-        style={{ y: bgOrbY1, scale: bgOrbScale }}
-        className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full opacity-[0.04] pointer-events-none"
-        aria-hidden
-      >
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-white/20 to-transparent blur-3xl" />
-      </motion.div>
-
-      <motion.div
-        style={{ y: bgOrbY2, scale: bgOrbScale }}
-        className="absolute bottom-[5%] left-[-8%] w-[400px] h-[400px] rounded-full opacity-[0.03] pointer-events-none"
-        aria-hidden
-      >
-        <div className="w-full h-full rounded-full bg-gradient-to-tr from-brand-light-gray/20 to-transparent blur-3xl" />
-      </motion.div>
-
       {/* Main Content with parallax */}
       <motion.div
         style={{ y: heroY, opacity: heroOpacity }}
@@ -92,7 +72,7 @@ export function Hero() {
           <div className="lg:col-span-8 flex flex-col items-start">
             {/* Name — letter-stagger reveal */}
             <motion.div variants={childVariants} className="overflow-hidden mb-6">
-              <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-9xl font-medium tracking-tight text-brand-white leading-[0.95] md:leading-[0.9]">
+              <h1 className="font-display text-[clamp(4rem,13vw,11rem)] font-extrabold tracking-[-0.03em] text-[#f1eee8] leading-[0.88]">
                 {firstName.split("").map((letter, i) => (
                   <motion.span
                     key={`first-${i}`}
@@ -110,7 +90,7 @@ export function Hero() {
                   </motion.span>
                 ))}
                 <br />
-                <span className="text-brand-gray">
+                <span className="text-[#aaa7a1]">
                   {lastName.split("").map((letter, i) => (
                     <motion.span
                       key={`last-${i}`}
@@ -168,11 +148,9 @@ export function Hero() {
                   },
                 }}
               >
-                <a href="#projects" className="block w-full sm:w-auto">
-                  <MagneticButton className="w-full sm:w-auto min-h-[48px]">
-                    View Work <ArrowDownRight className="inline ml-2 w-4 h-4" />
-                  </MagneticButton>
-                </a>
+                <MagneticButton href="#projects" className="w-full sm:w-auto min-h-[48px]">
+                  View Work <ArrowDownRight className="inline ml-2 w-4 h-4" />
+                </MagneticButton>
               </motion.div>
               <motion.div
                 className="w-full sm:w-auto"
@@ -185,11 +163,9 @@ export function Hero() {
                   },
                 }}
               >
-                <a href="#contact" className="block w-full sm:w-auto">
-                  <MagneticButton variant="secondary" className="w-full sm:w-auto min-h-[48px]">
-                    Contact Me
-                  </MagneticButton>
-                </a>
+                <MagneticButton href="#contact" variant="secondary" className="w-full sm:w-auto min-h-[48px]">
+                  Contact Me
+                </MagneticButton>
               </motion.div>
             </motion.div>
 

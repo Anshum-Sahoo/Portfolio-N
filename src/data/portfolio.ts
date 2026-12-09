@@ -5,7 +5,7 @@ export const personalInfo = {
     "B.Tech in Computer Science & Engineering (AI & ML). Focused on data analytics, business intelligence, and building data-driven systems that transform raw operational metrics into actionable business decisions.",
   email: "anshumsahoo07@gmail.com",
   github: "https://github.com/Anshum-Sahoo",
-  linkedin: "https://linkedin.com",
+  linkedin: "https://www.linkedin.com/in/anshum-sahoo/",
 };
 
 export const skills = [

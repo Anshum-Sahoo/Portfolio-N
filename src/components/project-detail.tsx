@@ -48,13 +48,13 @@ interface Props {
 
 export function ProjectDetailView({ project }: Props) {
   return (
-    <article className="min-h-screen bg-[#fafafa] text-neutral-900 selection:bg-neutral-200">
+    <article className="min-h-screen bg-[#111110] text-[#f1eee8] selection:bg-[#d8ff63]/20">
       {/* Top sticky navigation bar */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200 px-4 sm:px-6 md:px-12 lg:px-24 py-3 sm:py-4">
+      <header className="sticky top-0 z-50 bg-[#111110] border-b border-[#f1eee8]/15 px-4 sm:px-6 md:px-12 lg:px-24 py-3 sm:py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <Link
             href="/#projects"
-            className="group inline-flex items-center gap-1.5 sm:gap-2 font-sans text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-neutral-600 hover:text-black transition-colors min-h-[44px] flex items-center"
+            className="group inline-flex items-center gap-1.5 sm:gap-2 font-sans text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-[#aaa7a1] hover:text-[#d8ff63] transition-colors min-h-[44px] flex items-center"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1 shrink-0" />
             <span>
@@ -68,7 +68,7 @@ export function ProjectDetailView({ project }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-neutral-300 hover:border-black rounded-none text-neutral-900 font-sans text-xs uppercase tracking-wider font-medium transition-all hover:bg-black hover:text-white min-h-[38px] shrink-0"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-[#d8ff63]/60 rounded-none text-[#d8ff63] font-sans text-xs uppercase tracking-wider font-medium transition-colors hover:bg-[#d8ff63] hover:text-[#111110] min-h-[38px]"
               >
                 <span>Live Site</span>
                 <ArrowUpRight className="w-3 h-3" />
@@ -78,7 +78,7 @@ export function ProjectDetailView({ project }: Props) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-neutral-300 hover:border-black rounded-none text-neutral-900 font-sans text-xs uppercase tracking-wider font-medium transition-all hover:bg-black hover:text-white min-h-[38px] shrink-0"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-[#f1eee8]/20 hover:border-[#d8ff63] rounded-none text-[#f1eee8] font-sans text-xs uppercase tracking-wider font-medium transition-all hover:bg-[#d8ff63] hover:text-[#111110] min-h-[38px]"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>
@@ -91,7 +91,7 @@ export function ProjectDetailView({ project }: Props) {
       </header>
 
       {/* Hero Header */}
-      <section className="pt-10 sm:pt-16 pb-10 sm:pb-14 px-5 sm:px-6 md:px-12 lg:px-24 border-b border-neutral-200 bg-white">
+      <section className="pt-10 sm:pt-16 pb-10 sm:pb-14 px-5 sm:px-6 md:px-12 lg:px-24 border-b border-[#f1eee8]/15 bg-[#191817]">
         <div className="max-w-6xl mx-auto">
           <motion.div
             variants={staggerContainer}
@@ -101,9 +101,9 @@ export function ProjectDetailView({ project }: Props) {
             {/* Meta Category & Project Type */}
             <motion.div
               variants={fadeUp}
-              className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-6 font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-neutral-500"
+              className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-6 font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[#aaa7a1]"
             >
-              <span className="font-semibold text-neutral-900">
+              <span className="font-semibold text-[#f1eee8]">
                 {project.category}
               </span>
               <span>/</span>
@@ -113,7 +113,7 @@ export function ProjectDetailView({ project }: Props) {
             {/* Title */}
             <motion.h1
               variants={fadeUp}
-              className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-neutral-900 font-normal tracking-tight leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-6 break-words"
+              className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-[#f1eee8] font-normal tracking-tight leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-6 break-words"
             >
               {project.title}
             </motion.h1>
@@ -121,7 +121,7 @@ export function ProjectDetailView({ project }: Props) {
             {/* Subtitle / Summary */}
             <motion.p
               variants={fadeUp}
-              className="font-sans text-sm sm:text-base md:text-xl text-neutral-600 font-light leading-relaxed max-w-4xl mb-6 sm:mb-8"
+              className="font-sans text-sm sm:text-base md:text-xl text-[#aaa7a1] font-light leading-relaxed max-w-4xl mb-6 sm:mb-8"
             >
               {project.summary}
             </motion.p>
@@ -142,18 +142,18 @@ export function ProjectDetailView({ project }: Props) {
 
       {/* KPI Highlights Bar (if present) */}
       {project.kpisAndMetrics && project.kpisAndMetrics.length > 0 && (
-        <section className="bg-neutral-100/70 border-b border-neutral-200 px-5 sm:px-6 md:px-12 lg:px-24 py-6 sm:py-8">
+        <section className="bg-[#191817]/70 border-b border-[#f1eee8]/15 px-5 sm:px-6 md:px-12 lg:px-24 py-6 sm:py-8">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
               {project.kpisAndMetrics.map((kpi, idx) => (
-                <div key={idx} className="flex flex-col p-3.5 sm:p-0 bg-white sm:bg-transparent border border-neutral-200 sm:border-0">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 mb-0.5 sm:mb-1">
+                <div key={idx} className="flex flex-col p-3.5 sm:p-0 bg-[#191817] sm:bg-transparent border border-[#f1eee8]/15 sm:border-0">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#aaa7a1] mb-0.5 sm:mb-1">
                     {kpi.label}
                   </span>
-                  <span className="font-display text-xl sm:text-2xl md:text-3xl text-neutral-900 font-medium tracking-tight mb-0.5 sm:mb-1 break-words">
+                  <span className="font-display text-xl sm:text-2xl md:text-3xl text-[#f1eee8] font-medium tracking-tight mb-0.5 sm:mb-1 break-words">
                     {kpi.value}
                   </span>
-                  <span className="font-sans text-[11px] text-neutral-500 leading-snug">
+                  <span className="font-sans text-[11px] text-[#aaa7a1] leading-snug">
                     {kpi.context}
                   </span>
                 </div>
@@ -169,28 +169,28 @@ export function ProjectDetailView({ project }: Props) {
           {/* Section: Problem & Objective */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-4">
             <div className="md:col-span-4">
-              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                 01 / CONTEXT
               </span>
-              <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+              <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                 Problem &amp; Objective
               </h2>
             </div>
             <div className="md:col-span-8 space-y-6">
               <div>
-                <h3 className="font-sans text-xs uppercase tracking-widest font-semibold text-neutral-900 mb-2">
+                <h3 className="font-sans text-xs uppercase tracking-widest font-semibold text-[#f1eee8] mb-2">
                   The Problem
                 </h3>
-                <p className="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">
+                <p className="font-sans text-sm md:text-base text-[#f1eee8]/90 leading-relaxed">
                   {project.problem}
                 </p>
               </div>
 
-              <div className="p-5 md:p-6 bg-white border border-neutral-200">
-                <h3 className="font-sans text-xs uppercase tracking-widest font-semibold text-neutral-900 mb-2">
+              <div className="p-5 md:p-6 bg-[#191817] border border-[#f1eee8]/15">
+                <h3 className="font-sans text-xs uppercase tracking-widest font-semibold text-[#f1eee8] mb-2">
                   Project Objective
                 </h3>
-                <p className="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">
+                <p className="font-sans text-sm md:text-base text-[#f1eee8]/90 leading-relaxed">
                   {project.objective}
                 </p>
               </div>
@@ -202,16 +202,16 @@ export function ProjectDetailView({ project }: Props) {
           {/* Section: My Role */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4">
-              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                 02 / OWNERSHIP
               </span>
-              <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+              <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                 Role &amp; Contribution
               </h2>
             </div>
             <div className="md:col-span-8">
-              <div className="p-5 md:p-6 bg-white border border-neutral-200">
-                <p className="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">
+              <div className="p-5 md:p-6 bg-[#191817] border border-[#f1eee8]/15">
+                <p className="font-sans text-sm md:text-base text-[#f1eee8]/90 leading-relaxed">
                   {project.role}
                 </p>
               </div>
@@ -223,10 +223,10 @@ export function ProjectDetailView({ project }: Props) {
           {/* Section: Analytical Approach / Workflow */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4">
-              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                 03 / METHODOLOGY
               </span>
-              <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+              <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                 Analytical Approach
               </h2>
             </div>
@@ -235,12 +235,12 @@ export function ProjectDetailView({ project }: Props) {
                 {project.analyticalApproach.map((step, idx) => (
                   <li
                     key={idx}
-                    className="p-4 md:p-5 bg-white border border-neutral-200 flex items-start gap-4"
+                    className="p-4 md:p-5 bg-[#191817] border border-[#f1eee8]/15 flex items-start gap-4"
                   >
-                    <span className="font-mono text-xs text-neutral-400 font-semibold mt-0.5">
+                    <span className="font-mono text-xs text-[#aaa7a1]/80 font-semibold mt-0.5">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <p className="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">
+                    <p className="font-sans text-sm md:text-base text-[#f1eee8]/90 leading-relaxed">
                       {step}
                     </p>
                   </li>
@@ -254,25 +254,25 @@ export function ProjectDetailView({ project }: Props) {
           {/* Section: Verified Technology Stack */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4">
-              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                 04 / STACK
               </span>
-              <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+              <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                 Verified Technologies
               </h2>
             </div>
             <div className="md:col-span-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {project.techStack.map((group, gIdx) => (
-                  <div key={gIdx} className="p-5 bg-white border border-neutral-200">
-                    <span className="block font-sans text-xs uppercase tracking-widest font-semibold text-neutral-900 mb-3">
+                  <div key={gIdx} className="p-5 bg-[#191817] border border-[#f1eee8]/15">
+                    <span className="block font-sans text-xs uppercase tracking-widest font-semibold text-[#f1eee8] mb-3">
                       {group.label}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {group.items.map((tech, tIdx) => (
                         <span
                           key={tIdx}
-                          className="font-mono text-xs px-2.5 py-1 bg-neutral-100 text-neutral-800 border border-neutral-200"
+                          className="font-mono text-xs px-2.5 py-1 bg-[#191817] text-[#f1eee8] border border-[#f1eee8]/15"
                         >
                           {tech}
                         </span>
@@ -289,21 +289,21 @@ export function ProjectDetailView({ project }: Props) {
           {/* Section: Verified Findings or Capabilities */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4">
-              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                 05 / INSIGHTS
               </span>
-              <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+              <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                 Verified Findings
               </h2>
             </div>
             <div className="md:col-span-8 space-y-4">
               {project.findings.map((finding, fIdx) => (
-                <div key={fIdx} className="p-5 md:p-6 bg-white border border-neutral-200">
-                  <h3 className="font-sans text-sm md:text-base font-semibold text-neutral-900 mb-2 flex items-center gap-2">
+                <div key={fIdx} className="p-5 md:p-6 bg-[#191817] border border-[#f1eee8]/15">
+                  <h3 className="font-sans text-sm md:text-base font-semibold text-[#f1eee8] mb-2 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>{finding.title}</span>
                   </h3>
-                  <p className="font-sans text-xs md:text-sm text-neutral-600 leading-relaxed pl-6">
+                  <p className="font-sans text-xs md:text-sm text-[#aaa7a1] leading-relaxed pl-6">
                     {finding.detail}
                   </p>
                 </div>
@@ -317,10 +317,10 @@ export function ProjectDetailView({ project }: Props) {
               <div className="h-[1px] bg-neutral-200" />
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
                 <div className="md:col-span-4">
-                  <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+                  <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                     06 / VISUALS
                   </span>
-                  <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+                  <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                     Dashboard &amp; UI
                   </h2>
                 </div>
@@ -328,9 +328,9 @@ export function ProjectDetailView({ project }: Props) {
                   {project.screenshots.map((shot, sIdx) => (
                     <figure
                       key={sIdx}
-                      className="border border-neutral-200 bg-white overflow-hidden"
+                      className="border border-[#f1eee8]/15 bg-[#191817] overflow-hidden"
                     >
-                      <div className="relative aspect-video bg-neutral-100">
+                      <div className="relative aspect-video bg-[#191817]">
                         <Image
                           src={shot.src}
                           alt={shot.alt}
@@ -339,8 +339,8 @@ export function ProjectDetailView({ project }: Props) {
                           sizes="(max-width: 768px) 100vw, 800px"
                         />
                       </div>
-                      <figcaption className="p-4 border-t border-neutral-200 bg-neutral-50/50">
-                        <p className="font-sans text-xs text-neutral-600 leading-relaxed">
+                      <figcaption className="p-4 border-t border-[#f1eee8]/15 bg-[#191817]/50">
+                        <p className="font-sans text-xs text-[#aaa7a1] leading-relaxed">
                           {shot.caption}
                         </p>
                       </figcaption>
@@ -356,10 +356,10 @@ export function ProjectDetailView({ project }: Props) {
           {/* Section: What I Learned */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4">
-              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-2">
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#aaa7a1]/80 mb-2">
                 07 / REFLECTION
               </span>
-              <h2 className="font-display text-2xl md:text-3xl text-neutral-900 font-light tracking-tight">
+              <h2 className="font-display text-2xl md:text-3xl text-[#f1eee8] font-light tracking-tight">
                 What I Learned
               </h2>
             </div>
@@ -368,10 +368,10 @@ export function ProjectDetailView({ project }: Props) {
                 {project.learned.map((item, lIdx) => (
                   <li
                     key={lIdx}
-                    className="p-4 bg-white border border-neutral-200 flex items-start gap-3"
+                    className="p-4 bg-[#191817] border border-[#f1eee8]/15 flex items-start gap-3"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 mt-2 shrink-0" />
-                    <span className="font-sans text-sm text-neutral-700 leading-relaxed">
+                    <span className="font-sans text-sm text-[#f1eee8]/90 leading-relaxed">
                       {item}
                     </span>
                   </li>
@@ -383,11 +383,11 @@ export function ProjectDetailView({ project }: Props) {
       </section>
 
       {/* Bottom Footer Navigation */}
-      <footer className="py-8 sm:py-12 px-5 sm:px-6 md:px-12 lg:px-24 bg-white border-t border-neutral-200">
+      <footer className="py-8 sm:py-12 px-5 sm:px-6 md:px-12 lg:px-24 bg-[#191817] border-t border-[#f1eee8]/15">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
           <Link
             href="/#projects"
-            className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-neutral-900 hover:text-black transition-colors min-h-[44px] flex items-center"
+            className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-[#f1eee8] hover:text-[#d8ff63] transition-colors min-h-[44px] flex items-center"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1 shrink-0" />
             <span>Return to All Projects</span>
@@ -397,7 +397,7 @@ export function ProjectDetailView({ project }: Props) {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-mono text-xs text-neutral-600 hover:text-black transition-colors min-h-[44px] flex items-center break-all sm:break-normal text-center sm:text-right"
+            className="group inline-flex items-center gap-2 font-mono text-xs text-[#aaa7a1] hover:text-[#d8ff63] transition-colors min-h-[44px] flex items-center break-all sm:break-normal text-center sm:text-right"
           >
             <GithubIcon className="w-4 h-4 shrink-0" />
             <span>{project.githubUrl.replace("https://github.com/", "")}</span>
