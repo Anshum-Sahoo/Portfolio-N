@@ -183,6 +183,7 @@ export const projectCategories: ProjectCategory[] = [
         categorySlug: "finance-banking",
         type: "Team / Hackathon Prototype",
         githubUrl: "https://github.com/Anshum-Sahoo/sme",
+        liveUrl: "https://sme-sepia.vercel.app",
         summary:
           "A full-stack underwriting platform prototype that demonstrates a regulatory-inspired Account Aggregator workflow: moving from loan application to explicit SME consent, retrieval of synthetic bank transactions and GST records, deterministic financial ratio analysis, and an explainable credit cockpit for bank underwriters.",
         problem:
@@ -369,6 +370,101 @@ export const projectCategories: ProjectCategory[] = [
         ],
         disclaimer:
           "Attribution & Scope: Web application adaptation built during a hackathon. The underlying CNN model and landmark drawing methodology derive from academic research on sign-to-speech conversion. Recognizes finger-spelled American Sign Language (ASL) static alphabet letters and control gestures; does not claim support for all global sign languages or continuous full-body syntactic translation.",
+      },
+    ],
+  },
+  {
+    number: "04",
+    label: "Financial Operations & Reconciliation",
+    slug: "financial-operations-reconciliation",
+    description:
+      "Deterministic GST reconciliation, audit evidence, and human-reviewed exception investigation.",
+    projects: [
+      {
+        slug: "reconai-gst-reconciliation",
+        title: "ReconAI — GST Reconciliation & Evidence Intelligence",
+        subtitle:
+          "Deterministic Purchase Register and GSTR-2B reconciliation with an auditable CA review workflow.",
+        category: "Financial Operations & Reconciliation",
+        categorySlug: "financial-operations-reconciliation",
+        type: "Full-Stack Platform / Project Contribution",
+        githubUrl: "https://github.com/Anshum-Sahoo/reconai",
+        summary:
+          "ReconAI matches Purchase Register entries against GSTR-2B statements, links optional invoice PDF evidence, and presents mismatches and fuzzy candidates in a human-reviewed audit workflow. AI explanations help summarize exceptions but do not make reconciliation decisions.",
+        problem:
+          "GST practitioners often reconcile purchase records, government statements, and supporting invoices across separate files. Manual matching makes discrepancies and duplicate candidates harder to trace, while unexplained results weaken the evidence available for review.",
+        objective:
+          "Build a financial operations platform that standardizes uploaded evidence, performs deterministic reconciliation, records reviewable exceptions, and gives CA teams an auditable path from source documents to final review decisions.",
+        role:
+          "Full-Stack Project Contributor — implemented the AI exception-investigation flow across the frontend and API client, added evidence and provider-status presentation, and improved sanitized backend diagnostics. Reconciliation results and review status remain controlled by deterministic rules and the human reviewer.",
+        analyticalApproach: [
+          "Source Processing: Accepts Purchase Register and GSTR-2B files, with optional supplier invoice PDFs as supporting evidence; document processing extracts normalized records for comparison.",
+          "Deterministic Reconciliation: Matches invoice records using GSTIN and invoice identity, applies configured tolerances, and creates exceptions for missing records or value mismatches.",
+          "Candidate Review: Uses fuzzy matching to suggest possible counterparts while leaving confirmation and review status to the human operator.",
+          "AI-Assisted Investigation: Returns an advisory explanation with an evidence summary and provider status. AI does not calculate financial values, change matches, or alter review status.",
+          "Audit Workflow: Keeps source records, reconciliation exceptions, reviewer actions, and explanations available through a session-based review flow.",
+        ],
+        kpisAndMetrics: [
+          {
+            label: "Reconciliation Engine",
+            value: "Deterministic",
+            context: "Financial values, matches, and exception status are not delegated to AI",
+          },
+          {
+            label: "Source Types",
+            value: "3",
+            context: "Purchase Register, GSTR-2B, and optional invoice PDF headers",
+          },
+          {
+            label: "Review Model",
+            value: "Human-in-the-loop",
+            context: "Fuzzy candidates and exceptions require operator review",
+          },
+        ],
+        techStack: [
+          {
+            label: "Backend & API",
+            items: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "Alembic"],
+          },
+          {
+            label: "Frontend",
+            items: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+          },
+          {
+            label: "Data & Document Processing",
+            items: ["SQLite", "Pandas", "openpyxl", "PyMuPDF", "RapidFuzz"],
+          },
+          {
+            label: "AI & Reporting",
+            items: ["Gemini API Adapter", "Deterministic Fallback", "XLSX Reports", "PDF Reports"],
+          },
+        ],
+        findings: [
+          {
+            title: "Synthetic GST-001 Scenario Exposed Three Mismatches",
+            detail:
+              "The test scenario produced a ₹10,000 taxable-value mismatch, a ₹1,800 IGST mismatch, and an ₹11,800 invoice-total mismatch. These results came from synthetic fixtures and demonstrate how related source values can create separate review exceptions.",
+          },
+          {
+            title: "Duplicate Candidates Remain Explicitly Reviewable",
+            detail:
+              "A separate GST-010 synthetic scenario produced a high-severity duplicate candidate linking two Purchase Register entries to one GSTR-2B counterpart. The system presents the candidate for review rather than silently merging records.",
+          },
+          {
+            title: "AI Explanations Stay Advisory",
+            detail:
+              "The investigator explains existing evidence while the deterministic engine remains authoritative for calculations and matching. Provider failures are labeled as fallback results rather than presented as successful Gemini responses.",
+          },
+        ],
+        screenshots: [],
+        learned: [
+          "Keeping deterministic financial calculations separate from advisory AI explanations.",
+          "Presenting fuzzy matches as candidates so operators retain control over reconciliation decisions.",
+          "Designing exception workflows around source evidence and auditable human review.",
+          "Logging provider diagnostics without exposing raw financial evidence or credentials.",
+        ],
+        disclaimer:
+          "AI explanations are advisory and do not replace CA review, tax guidance, or deterministic reconciliation. Synthetic GST fixtures are used for demonstrations. No verified public deployment URL is currently available.",
       },
     ],
   },

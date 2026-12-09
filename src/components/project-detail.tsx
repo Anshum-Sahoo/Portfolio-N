@@ -62,18 +62,31 @@ export function ProjectDetailView({ project }: Props) {
             </span>
           </Link>
 
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-neutral-300 hover:border-black rounded-none text-neutral-900 font-sans text-xs uppercase tracking-wider font-medium transition-all hover:bg-black hover:text-white min-h-[38px] shrink-0"
-          >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <span>
-              <span className="hidden sm:inline">View on </span>GitHub
-            </span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
+          <div className="flex items-center gap-2 shrink-0">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-neutral-300 hover:border-black rounded-none text-neutral-900 font-sans text-xs uppercase tracking-wider font-medium transition-all hover:bg-black hover:text-white min-h-[38px] shrink-0"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            )}
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 border border-neutral-300 hover:border-black rounded-none text-neutral-900 font-sans text-xs uppercase tracking-wider font-medium transition-all hover:bg-black hover:text-white min-h-[38px] shrink-0"
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
+              <span>
+                <span className="hidden sm:inline">View on </span>GitHub
+              </span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+          </div>
         </div>
       </header>
 
